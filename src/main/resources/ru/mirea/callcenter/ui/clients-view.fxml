@@ -15,6 +15,11 @@
             </HBox>
             <FlowPane hgap="10" vgap="8" styleClass="filter-bar">
                 <TextField fx:id="searchField" promptText="Поиск: ФИО, телефон, e-mail" prefWidth="300"/>
+                <Separator orientation="VERTICAL"/>
+                <Label text="Искать по:"/>
+                <CheckBox fx:id="cbName"  text="ФИО"     selected="true"/>
+                <CheckBox fx:id="cbPhone" text="Телефон" selected="true"/>
+                <CheckBox fx:id="cbEmail" text="E-mail"  selected="true"/>
                 <Button text="Сбросить" onAction="#onResetFilters" styleClass="secondary-button"/>
             </FlowPane>
         </VBox>
@@ -24,10 +29,10 @@
             <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
             <placeholder><Label text="Ничего не найдено"/></placeholder>
             <columns>
-                <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
-                <TableColumn fx:id="nameColumn" text="ФИО" prefWidth="260"/>
+                <TableColumn fx:id="idColumn"    text="ID"      prefWidth="50"/>
+                <TableColumn fx:id="nameColumn"  text="ФИО"     prefWidth="260"/>
                 <TableColumn fx:id="phoneColumn" text="Телефон" prefWidth="170"/>
-                <TableColumn fx:id="emailColumn" text="E-mail" prefWidth="240"/>
+                <TableColumn fx:id="emailColumn" text="E-mail"  prefWidth="240"/>
             </columns>
         </TableView>
     </center>
