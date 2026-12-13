@@ -18,10 +18,11 @@ public class CallCenterService {
     public List<CallCenter> getActive() throws SQLException { return repository.findAll().stream().filter(CallCenter::isActive).toList(); }
 
     /** Поиск по названию и адресу. Пустой запрос — все колл-центры. */
-    public List<CallCenter> search(String query) throws SQLException {
+    public List<CallCenter> search(String query, boolean onlyActive) throws SQLException {
         String q = Text.normalize(query);
         return repository.findAll().stream()
                 .filter(d -> q.isEmpty() || Text.contains(d.getName(), q) || Text.contains(d.getAddress(), q))
+                .filter(d -> !onlyActive || d.isActive())
                 .toList();
     }
 

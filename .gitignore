@@ -1,22 +1,11 @@
+# --- Сборка и артефакты ---
 target/
+build/
+out/
+dist/
 exports/
-.idea/
-*.iml
 .tools/
-
-# Compiled class file
 *.class
-
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
 *.nar
@@ -25,11 +14,57 @@ exports/
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# --- Логи и временные файлы ---
+*.log
 hs_err_pid*
 replay_pid*
+*.ctxt
+.mtj.tmp/
 
+# --- Секреты и конфиги с приватными данными ---
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+*.keystore
+*secret*
+*credentials*
+application-local.yml
+application-local.properties
+application-secret.yml
+application-secret.properties
+docker-compose.override.yml
+docker-compose.*.local.yml
+config/local/
+
+# --- Docker ---
+.docker/
+**/Dockerfile.local
+
+# --- Кэши и локальные БД ---
 __pycache__/
+*.db
+*.sqlite
+*.h2.db
+*.mv.db
+data/
+volumes/
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# --- ОС ---
+.DS_Store
+Thumbs.db
+Desktop.ini

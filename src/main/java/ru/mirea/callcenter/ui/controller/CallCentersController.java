@@ -3,6 +3,7 @@ package ru.mirea.callcenter.ui.controller;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TableColumn;
 import ru.mirea.callcenter.model.CallCenter;
 import ru.mirea.callcenter.service.CallCenterService;
@@ -15,6 +16,7 @@ public class CallCentersController extends CrudTabController<CallCenter> {
     private final CallCenterService callCenterService = AppContext.callCenters();
 
     @FXML private TableColumn<CallCenter, Integer> idColumn;
+    @FXML private CheckBox activeOnly;
     @FXML private TableColumn<CallCenter, String> nameColumn;
     @FXML private TableColumn<CallCenter, String> addressColumn;
     @FXML private TableColumn<CallCenter, String> activeColumn;
@@ -28,13 +30,20 @@ public class CallCentersController extends CrudTabController<CallCenter> {
     }
 
     @Override
-    protected List<CallCenter> load(String query) throws Exception { return callCenterService.search(query); }
+    protected List<CallCenter> load(String query) throws Exception {
+        return callCenterService.search(query, activeOnly.isSelected());
+    }
 
     @Override
     protected boolean openForm(CallCenter editing) throws Exception {
         CallCenterFormController form = WindowFactory.openModal(window(), "call-center-form.fxml",
                 editing == null ? "Новый колл-центр" : "Редактирование колл-центра", f -> f.setCallCenter(editing));
         return form.isSaved();
+    }
+
+    @Override
+    protected void setupFilters() {
+        activeOnly.selectedProperty().addListener((obs, old, now) -> reload());
     }
 
     @Override
